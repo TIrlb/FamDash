@@ -1075,6 +1075,11 @@
 "y": 1985,
 "t": "The Miami Dolphins hand the Chicago Bears their only loss of the season",
 "a": "1985 Chicago Bears season"
+},
+{
+"y": 2017,
+"t": "Georgia beats Auburn to win the SEC Championship Game",
+"a": "2017 SEC Championship Game"
 }
 ],
 "12-03": [
@@ -1087,6 +1092,11 @@
 "y": 2005,
 "t": "Vince Young and Texas win the Big 12 Championship Game",
 "a": "2005 Big 12 Championship Game"
+},
+{
+"y": 2011,
+"t": "Wisconsin beats Michigan State in the very first Big Ten Championship Game",
+"a": "2011 Big Ten Football Championship Game"
 }
 ],
 "12-04": [
@@ -1116,6 +1126,11 @@
 "y": 2009,
 "t": "Alabama beats Florida to win the SEC Championship Game",
 "a": "2009 SEC Championship Game"
+},
+{
+"y": 2015,
+"t": "Michigan State beats Iowa with a long drive in the final minutes to win the Big Ten title",
+"a": "2015 Big Ten Football Championship Game"
 }
 ],
 "12-06": [
@@ -1128,6 +1143,28 @@
 "y": 2014,
 "t": "Third-string quarterback Cardale Jones leads Ohio State to the Big Ten title",
 "a": "2014 Big Ten Football Championship Game"
+},
+{
+"y": 2008,
+"t": "Oklahoma beats Missouri to win the Big 12 Championship Game",
+"a": "2008 Big 12 Championship Game"
+}
+],
+"12-07": [
+{
+"y": 2019,
+"t": "Joe Burrow and LSU beat Georgia to win the SEC Championship Game",
+"a": "2019 SEC Championship Game"
+},
+{
+"y": 2013,
+"t": "Michigan State beats unbeaten Ohio State to win the Big Ten title",
+"a": "2013 Big Ten Football Championship Game"
+},
+{
+"y": 2013,
+"t": "Auburn beats Missouri to win the SEC Championship Game",
+"a": "2013 SEC Championship Game"
 }
 ],
 "12-08": [
@@ -1135,6 +1172,91 @@
 "y": 1940,
 "t": "The Bears beat Washington 73–0, the most lopsided NFL championship game ever",
 "a": "1940 NFL Championship Game"
+},
+{
+"y": 2007,
+"t": "Tim Tebow becomes the first sophomore to win the Heisman Trophy",
+"a": "Tim Tebow"
+},
+{
+"y": 2012,
+"t": "Johnny Manziel becomes the first freshman to win the Heisman Trophy",
+"a": "Johnny Manziel"
+}
+],
+"12-09": [
+{
+"y": 1934,
+"t": "The Giants switch to sneakers on an icy field to win the NFL title in the 'Sneakers Game'",
+"a": "1934 NFL Championship Game"
+},
+{
+"y": 1984,
+"t": "Eric Dickerson of the Rams sets the NFL record for rushing yards in a season",
+"a": "1984 Los Angeles Rams season"
+},
+{
+"y": 2006,
+"t": "Ohio State quarterback Troy Smith wins the Heisman Trophy",
+"a": "Troy Smith"
+}
+],
+"12-10": [
+{
+"y": 2017,
+"t": "The Bills beat the Colts in a game played in a blizzard of snow",
+"a": "Snow Bowl (2017)"
+},
+{
+"y": 2016,
+"t": "Army beats Navy for the first time in 15 years",
+"a": "2016 Army–Navy Game"
+},
+{
+"y": 2016,
+"t": "Lamar Jackson becomes Louisville's first Heisman Trophy winner",
+"a": "Lamar Jackson"
+}
+],
+"12-11": [
+{
+"y": 2010,
+"t": "Auburn quarterback Cam Newton wins the Heisman Trophy",
+"a": "Cam Newton"
+},
+{
+"y": 1938,
+"t": "The New York Giants beat the Green Bay Packers to win the NFL title",
+"a": "1938 NFL Championship Game"
+}
+],
+"12-12": [
+{
+"y": 2015,
+"t": "Alabama running back Derrick Henry wins the Heisman Trophy",
+"a": "Derrick Henry"
+},
+{
+"y": 1937,
+"t": "Rookie Sammy Baugh leads Washington past the Bears for the NFL title",
+"a": "1937 NFL Championship Game"
+}
+],
+"12-13": [
+{
+"y": 2014,
+"t": "Marcus Mariota becomes the first Oregon player to win the Heisman Trophy",
+"a": "Marcus Mariota"
+},
+{
+"y": 2008,
+"t": "Oklahoma quarterback Sam Bradford wins the Heisman Trophy",
+"a": "Sam Bradford"
+},
+{
+"y": 1936,
+"t": "The Green Bay Packers beat Boston to win the NFL title",
+"a": "1936 NFL Championship Game"
 }
 ],
 "12-17": [
