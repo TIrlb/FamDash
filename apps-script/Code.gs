@@ -371,46 +371,58 @@ function deletePhoto_(id) {
 function lunch_(fresh) {
   const cache = CacheService.getScriptCache();
   if (!fresh) {
-    const hit = cache.get('lunch2');
+    const hit = cache.get('lunch3');
     if (hit) return JSON.parse(hit);
   }
   const st = getState_().settings;
   if (!st.lunchUrl && !st.lunchImageUrl && !st.lunchFilesBase) return { url: null };   // not set up: view is skipped
   const notes = [];
   const target = lunchTarget_();
-  let lastName = '';
-  try { lastName = (JSON.parse(PROPS.getProperty('LUNCH_LAST') || 'null') || {}).name || ''; } catch (e) {}
+  let last = null;
+  try { last = JSON.parse(PROPS.getProperty('LUNCH_LAST') || 'null'); } catch (e) {}
+  const lastName = (last && last.name) || '';
   // 1. The page itself. The school site sits behind a Cloudflare bot challenge, so this
   //    usually 403s from Google's servers; kept in case that's ever relaxed.
-  let out = null;
+  let html = null;
   if (st.lunchUrl) try {
     const res = UrlFetchApp.fetch(st.lunchUrl, { muteHttpExceptions: true, followRedirects: true });
-    if (res.getResponseCode() === 200) {
-      const pick = pickLunchImage_(res.getContentText(), target);
-      if (pick) out = { url: pick.url, name: pick.name, source: 'page' };
-      else notes.push('no image on page');
-    } else notes.push('page ' + res.getResponseCode());
+    if (res.getResponseCode() === 200) html = res.getContentText();
+    else notes.push('page ' + res.getResponseCode());
   } catch (e) { notes.push('page error'); }
-  // 2. Guess the target month's file from the naming the school has used ("October lunch.png").
-  if (!out) {
-    const g = guessLunchImage_(st.lunchFilesBase || lastLunchBase_(), target, lastName);
-    if (g) out = { url: g, name: decodeURIComponent(g.split('/').pop()), source: 'guess' };
-    else notes.push('no guess matched');
+  const base = st.lunchFilesBase || lastLunchBase_();
+  // The flyer for one month: from the page if we have it, else 2. guessed from the school's naming.
+  function find(when, strict) {
+    if (html) {
+      const pick = pickLunchImage_(html, when);
+      if (pick && (!strict || flyerMonth_(pick.name) === when.getMonth())) return { url: pick.url, name: pick.name, source: 'page' };
+    }
+    const g = guessLunchImage_(base, when, lastName);
+    if (g) return { url: g, name: decodeURIComponent(g.split('/').pop()), source: 'guess' };
+    if (strict && last && flyerMonth_(last.name) === when.getMonth()) return { url: last.url, name: last.name, source: 'last good' };
+    return null;
   }
+  let out = find(target, false);
+  if (!out) notes.push(html ? 'no image on page' : 'no guess matched');
   // 3. URL pasted in the controller, then the last image that worked.
   if (!out && st.lunchImageUrl) out = { url: st.lunchImageUrl, name: 'manual', source: 'manual' };
-  if (!out) {
-    const last = PROPS.getProperty('LUNCH_LAST');
-    if (last) out = JSON.parse(last);
-  }
+  if (!out && last) out = last;
   if (!out) throw new Error('no lunch image (' + notes.join(', ') + ') — paste the image URL in controller settings');
   out.checked = new Date().toISOString();
   out.notes = notes;
   if (out.source !== 'manual' && out.source !== 'last good') PROPS.setProperty('LUNCH_LAST', JSON.stringify({ url: out.url, name: out.name, source: 'last good' }));
-  // Still on an old month's flyer: look again every 30 minutes instead of every 3 hours.
+  // A week that crosses into another month (Mon Nov 30 – Fri Dec 4) needs that month's flyer too,
+  // so the display can fill in every day of the week.
+  const mon = new Date(target); mon.setDate(mon.getDate() - (mon.getDay() - 1));
+  const fri = new Date(mon); fri.setDate(fri.getDate() + 4);
+  const other = mon.getMonth() !== target.getMonth() ? mon : fri.getMonth() !== target.getMonth() ? fri : null;
+  if (other) {
+    const o = find(other, true);
+    if (o && o.url !== out.url) out.also = [{ url: o.url, name: o.name }];
+  }
+  // Still on an old month's flyer, or missing half of a split week: look again every 30 minutes.
   const fm = flyerMonth_(out.name);
-  out.stale = fm >= 0 && fm !== target.getMonth();
-  cache.put('lunch2', JSON.stringify(out), out.stale ? 1800 : 3 * 3600);
+  out.stale = (fm >= 0 && fm !== target.getMonth()) || (!!other && !out.also);
+  cache.put('lunch3', JSON.stringify(out), out.stale ? 1800 : 3 * 3600);
   return out;
 }
 
