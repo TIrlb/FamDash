@@ -1128,10 +1128,10 @@
   // Topics a parent would rather introduce themselves; checked against the event text and the short
   // descriptions of the articles it links ("American politician and LGBT rights activist").
   // Not the article bodies: those trip on names like the poet John Gay.
-  var MATURE = /\b(gay|lesbian|LGBT\w*|transgender\w*|bisexual|homosexual\w*|queer|same-sex|sexual\w*|sex\b|drag (queen|king)|abortion|contracepti\w*|pornograph\w*|obscen\w*|prostitut\w*|brothel|adultery|cocaine|heroin|marijuana|cannabis|overdose|sterili[sz]\w*|vasectom\w*)\b/i;
+  var MATURE = /\b(gay|lesbian|LGBT\w*|transgender\w*|bisexual|homosexual\w*|queer|same-sex|sexual\w*|sex\b|drag (queen|king)|abortion|contracepti\w*|pornograph\w*|obscen\w*|prostitut\w*|brothel|adultery|cocaine|heroin|marijuana|cannabis|overdose|sterili[sz]\w*|vasectom\w*|playboy|penthouse|hustler|hefner|men's magazine|erotic\w*|nud(e|ity|ist)|topless|pin-?ups?|strip(per|tease|\s?club)\w*|burlesque|lingerie|porn\w*|adult (film|entertainment|magazine|industry)|sex symbol|x-rated)\b/i;
   function mature(e) {
     if (MATURE.test(e.text || '')) return true;
-    return (e.pages || []).some(function (p) { return MATURE.test(p.description || ''); });
+    return (e.pages || []).some(function (p) { return MATURE.test((p.description || '') + ' | ' + (p.normalizedtitle || p.title || '').replace(/_/g, ' ')); });
   }
   var GRIM = /\b(kill|killed|killing|dead|death|deaths|die[sd]?|dying|murder|massacr|shoot|shooting|shot|bomb|terror|attack|assassinat|war\b|wars\b|warfare|invasion|invade|execut|genocide|hostage|riot|crash|disaster|earthquake|explo[ds]|sank|sink|sunk|hang(ed)?\b|lynch|rape|abuse|slave|holocaust|nazi|casualt|wound|battle|siege|coup|suicide|famine|plague|epidemic|pandemic|fire\b|burn|injur|victim|tragedy|prison|arrest|guerrilla|militant|insurg|insurrection|detain|revolt|uprising|anarchis|rebel|soldier|troops|army|missile|nuclear|weapon|gun|military|operation\b|occupation|conflict|afghanistan|iraq|cartel|gang|crime|criminal|scandal|impeach)/i;
   function todayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -1165,7 +1165,7 @@
     if (todayData && todayData.date === key && todayData.complete) return Promise.resolve();
     var d = new Date(), mm = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
     var cached = null;
-    try { cached = JSON.parse(localStorage.getItem('famdash.today5') || 'null'); } catch (e) {}
+    try { cached = JSON.parse(localStorage.getItem('famdash.today6') || 'null'); } catch (e) {}
     if (cached && cached.date === key && cached.complete) { todayData = cached; return Promise.resolve(); }
     var base = 'https://en.wikipedia.org/api/rest_v1/feed/onthisday/';
     function wiki(kind) { return fetch(base + kind + '/' + mm + '/' + dd).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
@@ -1229,7 +1229,7 @@
         history.sort(function (x, y) { return hScore(y) - hScore(x); });
         todayData = { date: key, days: r[0] || [], day: pickDay(r[0]), sports: sport, events: history.slice(0, 6),
           complete: daysOk && history.length > 0 };
-        try { localStorage.setItem('famdash.today5', JSON.stringify(todayData)); localStorage.removeItem('famdash.today4'); } catch (e) {}
+        try { localStorage.setItem('famdash.today6', JSON.stringify(todayData)); localStorage.removeItem('famdash.today5'); } catch (e) {}
         if (current === 'today') renderToday();
       });
     });
