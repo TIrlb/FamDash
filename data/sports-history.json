@@ -1240,6 +1240,11 @@
 "y": 1937,
 "t": "Rookie Sammy Baugh leads Washington past the Bears for the NFL title",
 "a": "1937 NFL Championship Game"
+},
+{
+"y": 1982,
+"t": "A snowplow clears a spot so the Patriots can kick the winning field goal in the 'Snowplow Game'",
+"a": "Snowplow Game"
 }
 ],
 "12-13": [
@@ -1259,11 +1264,108 @@
 "a": "1936 NFL Championship Game"
 }
 ],
+"12-14": [
+{
+"y": 2021,
+"t": "Stephen Curry becomes the NBA's all-time leader in three-pointers",
+"a": "Stephen Curry"
+},
+{
+"y": 2019,
+"t": "LSU quarterback Joe Burrow wins the Heisman Trophy",
+"a": "2019 LSU Tigers football team"
+},
+{
+"y": 2024,
+"t": "Colorado's Travis Hunter wins the Heisman Trophy playing both offense and defense",
+"a": "2024 Colorado Buffaloes football team"
+}
+],
+"12-15": [
+{
+"y": 1935,
+"t": "The Detroit Lions beat the New York Giants to win their first NFL title",
+"a": "1935 NFL Championship Game"
+},
+{
+"y": 1946,
+"t": "The Chicago Bears beat the New York Giants to win the NFL title",
+"a": "1946 NFL Championship Game"
+}
+],
+"12-16": [
+{
+"y": 1945,
+"t": "Rookie Bob Waterfield leads the Cleveland Rams to the NFL title",
+"a": "1945 NFL Championship Game"
+},
+{
+"y": 2019,
+"t": "Drew Brees passes Peyton Manning for the most touchdown passes in NFL history",
+"a": "Drew Brees"
+}
+],
 "12-17": [
 {
 "y": 1933,
 "t": "The Bears beat the Giants in the first NFL Championship Game",
 "a": "1933 NFL Championship Game"
+},
+{
+"y": 1984,
+"t": "Dan Marino becomes the first NFL quarterback to throw for 5,000 yards in a season",
+"a": "1984 Miami Dolphins season"
+},
+{
+"y": 2022,
+"t": "The Vikings make the biggest comeback in NFL history to beat the Colts",
+"a": "2022 Indianapolis Colts–Minnesota Vikings game"
+}
+],
+"12-18": [
+{
+"y": 1932,
+"t": "The Bears beat the Portsmouth Spartans in the first NFL playoff game, played indoors",
+"a": "1932 NFL Playoff Game"
+},
+{
+"y": 1949,
+"t": "The Philadelphia Eagles beat the Los Angeles Rams in the rain to win the NFL title",
+"a": "1949 NFL Championship Game"
+},
+{
+"y": 2022,
+"t": "Lionel Messi and Argentina win soccer's World Cup",
+"a": "2022 FIFA World Cup final"
+}
+],
+"12-19": [
+{
+"y": 1948,
+"t": "The Eagles beat the Chicago Cardinals in a snowstorm to win the NFL title",
+"a": "1948 NFL Championship Game"
+},
+{
+"y": 2010,
+"t": "DeSean Jackson's last-second punt return wins it for the Eagles in the 'Miracle at the New Meadowlands'",
+"a": "Miracle at the New Meadowlands"
+},
+{
+"y": 1980,
+"t": "Jim McMahon's last-play pass wins the Holiday Bowl for BYU in the 'Miracle Bowl'",
+"a": "1980 Holiday Bowl"
+}
+],
+"12-20": [
+{
+"y": 1980,
+"t": "NBC shows a Jets–Dolphins game with no announcers as an experiment",
+"a": "Announcerless game"
+},
+{
+"y": 2024,
+"t": "Notre Dame hosts Indiana in the first College Football Playoff game played on a college campus",
+"a": "2024–25 College Football Playoff"
 }
 ],
 "12-21": [
